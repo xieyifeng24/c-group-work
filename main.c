@@ -41,7 +41,6 @@ int loadManager(){
         manager=person;
         hasManager=1;
     }
-    if(ferror(fp))result=0;
     fclose(fp);
     if(result==EOF)return 1;
     return 0;
@@ -65,7 +64,6 @@ int loadAssistant(){
         assistant=person;
         hasAssistant=1;
     }
-    if(ferror(fp))result=0;
     fclose(fp);
     if(result==EOF)return 1;
     return 0;
@@ -92,7 +90,6 @@ int loadCashiers(){
         cashiers[cashierCount]=person;
         cashierCount++;
     }
-    if(ferror(fp))result=0;
     fclose(fp);
     if(result==EOF)return 1;
     return 0;
@@ -148,7 +145,7 @@ int registerManager(){
         result=scanf("%99s",input);
         if(result!=1)return 0;
         if(strlen(input)>19||hasComma(input)==1){
-            printf("Invalid Manager ID.\n");
+            printf("Invalid Manager ID. The ID exceeds 19 bytes or contains a comma (,).\n");
             continue;
         }
         strcpy(person.id,input);
@@ -159,7 +156,7 @@ int registerManager(){
     result=scanf(" %99[^\n]",input);
     if(result!=1)return 0;
     if(strlen(input)>49||hasComma(input)==1){
-        printf("Invalid name.\n");
+        printf("Invalid name. The name exceeds 49 bytes or contains a comma (,).\n");
         return 0;
     }
     strcpy(person.name,input);
@@ -167,7 +164,7 @@ int registerManager(){
     result=scanf("%99s",input);
     if(result!=1)return 0;
     if(strlen(input)>31||hasComma(input)==1){
-        printf("Invalid password.\n");
+        printf("Invalid password. The password exceeds 31 bytes or contains a comma (,).\n");
         return 0;
     }
     strcpy(person.password,input);
@@ -203,7 +200,7 @@ int registerAssistant(){
         result=scanf("%99s",input);
         if(result!=1)return 0;
         if(strlen(input)>19||hasComma(input)==1){
-            printf("Invalid Assistant Manager ID.\n");
+            printf("Invalid Assistant Manager ID. The ID exceeds 19 bytes or contains a comma (,).\n");
             continue;
         }
         strcpy(person.id,input);
@@ -214,7 +211,7 @@ int registerAssistant(){
     result=scanf(" %99[^\n]",input);
     if(result!=1)return 0;
     if(strlen(input)>49||hasComma(input)==1){
-        printf("Invalid name.\n");
+        printf("Invalid name. The name exceeds 49 bytes or contains a comma (,).\n");
         return 0;
     }
     strcpy(person.name,input);
@@ -222,7 +219,7 @@ int registerAssistant(){
     result=scanf("%99s",input);
     if(result!=1)return 0;
     if(strlen(input)>31||hasComma(input)==1){
-        printf("Invalid password.\n");
+        printf("Invalid password. The password exceeds 31 bytes or contains a comma (,).\n");
         return 0;
     }
     strcpy(person.password,input);
@@ -258,7 +255,7 @@ int registerCashier(){
         result=scanf("%99s",input);
         if(result!=1)return 0;
         if(strlen(input)>19||hasComma(input)==1){
-            printf("Invalid Cashier ID.\n");
+            printf("Invalid Cashier ID. The ID exceeds 19 bytes or contains a comma (,).\n");
             continue;
         }
         strcpy(person.id,input);
@@ -269,7 +266,7 @@ int registerCashier(){
     result=scanf(" %99[^\n]",input);
     if(result!=1)return 0;
     if(strlen(input)>49||hasComma(input)==1){
-        printf("Invalid name.\n");
+        printf("Invalid name. The name exceeds 49 bytes or contains a comma (,).\n");
         return 0;
     }
     strcpy(person.name,input);
@@ -277,7 +274,7 @@ int registerCashier(){
     result=scanf("%99s",input);
     if(result!=1)return 0;
     if(strlen(input)>31||hasComma(input)==1){
-        printf("Invalid password.\n");
+        printf("Invalid password. The password exceeds 31 bytes or contains a comma (,).\n");
         return 0;
     }
     strcpy(person.password,input);
