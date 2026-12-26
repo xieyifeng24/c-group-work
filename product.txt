@@ -1,0 +1,15 @@
+F001 Apple 2.00
+F002 Banana 1.50
+F003 Orange 3.00
+F004 Mango 5.00
+F005 Watermelon 10.00
+F006 Strawberry 8.00
+F007 Pineapple 6.00
+F008 Grape 7.00
+F009 Pear 3.50
+F010 Kiwi 4.00
+F011 Papaya 3.00
+F012 Dragonfruit 5.00
+F013 Guava 2.50
+F014 Durian 18.00
+F015 Lychee 9.00
