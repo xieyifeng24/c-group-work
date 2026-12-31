@@ -1,33 +1,17 @@
-#include <stdio.h>
+#include "system.h"
 #include <string.h>
 #define MAX_PRODUCTS 100
 #define MAX_CART 100
 
-struct Product
-{
-    char code[10];
-    char name[30];
-    float price;
-};
- 
-struct CartItem 
-{
-    char code[10];
-    char name[30];
-    float price;
-    int quantity;
-    float subtotal;
-}; 
-
 int loadProducts(struct Product products[])
 {
-    FILE *fp = fopen("products.txt", "r");
+    FILE *fp = fopen("product.txt", "r");
 
     int count = 0;
 
     if (fp == NULL)
     {
-        printf("Cannot open products.txt!\n");
+        printf("Cannot open product.txt!\n");
         return 0;
     }
 
@@ -187,7 +171,7 @@ float calculateTotal(struct CartItem cart[],int cartCount)
     return total;
 }
 
-void shoppingSystem()
+void shoppingSystem(char cashierid[],char name[],int counter)
 {
     struct Product products[MAX_PRODUCTS];
     struct CartItem cart[MAX_CART];
@@ -216,12 +200,16 @@ void shoppingSystem()
 
         printf("Enter choice: ");
 
-        if (scanf("%d", &choice) != 1)
+        int ok = (scanf("%d", &choice) == 1);
+        int ch = getchar();
+
+        if (!ok || (ch != '\n' && ch != EOF))
         {
-            printf("Invalid input!\n");
-
-            while (getchar() != '\n');
-
+            while (ch != '\n' && ch != EOF)
+            {
+                ch = getchar();
+            }
+            printf("Invalid input! Please try again.\n");
             continue;
         }
 
@@ -255,6 +243,8 @@ void shoppingSystem()
 
                 displayCart(cart, cartCount, total);
 
+                checkout(cart, cartCount, cashierid, name, counter);
+
                 printf("\nOrder confirmed!\n");
                 
                 return;
@@ -269,8 +259,7 @@ void shoppingSystem()
                 return;
 
             default:
-                printf("Invalid choice!\n");
+                printf("Invalid input! Please try again.\n");
         }
     }
 }
-
