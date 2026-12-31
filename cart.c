@@ -48,7 +48,7 @@ void displayProducts(struct Product products[], int count)
 
     for (int i = 0; i < count; i++)
     {
-        printf("%-10s %-20s RM %f\n",products[i].code,products[i].name,products[i].price);
+        printf("%-10s %-20s RM %.2f\n",products[i].code,products[i].name,products[i].price);
     }
 }
 
@@ -73,7 +73,15 @@ void addToCart(struct Product products[], int productCount,struct CartItem cart[
     int found = -1;
 
     printf("\nEnter Product Code: ");
-    scanf("%9s", code);
+
+    if (scanf("%9s", code) != 1)
+    {
+         printf("Invalid product code!\n");
+
+         while (getchar() != '\n');
+
+         return;
+    }
 
     index = searchProduct(products, productCount, code);
 
@@ -85,7 +93,7 @@ void addToCart(struct Product products[], int productCount,struct CartItem cart[
 
     printf("Product: %s\n", products[index].name);
 
-    printf("Unit Price: RM %f\n",
+    printf("Unit Price: RM %.2f\n",
            products[index].price);
 
     printf("Enter Quantity: ");
@@ -93,6 +101,9 @@ void addToCart(struct Product products[], int productCount,struct CartItem cart[
     if (scanf("%d", &quantity) != 1)
     {
         printf("Invalid quantity!\n");
+
+        while (getchar() != '\n');
+
         return;
     }
 
@@ -142,8 +153,14 @@ void addToCart(struct Product products[], int productCount,struct CartItem cart[
     printf("Product added successfully!\n");
 }
 
-void displayCart(struct CartItem cart[],int cartCount,int total)
-{
+void displayCart(struct CartItem cart[],int cartCount,float total)
+{   
+    if (cartCount == 0)
+    {
+        printf("Shopping cart is empty!\n");
+        return;
+    }
+
     printf("\n========== SHOPPING CART ==========\n");
 
     printf("%-12s %-5s %-10s %-10s\n",
@@ -151,16 +168,16 @@ void displayCart(struct CartItem cart[],int cartCount,int total)
 
     for (int i = 0; i < cartCount; i++)
     {
-        printf("%-12s %-5d RM %f RM %f\n",cart[i].name,cart[i].quantity,cart[i].price / 100,cart[i].price,cart[i].subtotal);
+        printf("%-12s %-5d RM %.2f RM %.2f\n",cart[i].name,cart[i].quantity,cart[i].price,cart[i].subtotal);
     }
 
     printf("-----------------------------------\n");
 
-    printf("Total: RM %d.%02d\n",total / 100,total % 100);
+    printf("Total: RM %.2f\n",total);
 }
-int calculateTotal(struct CartItem cart[],int cartCount)
+float calculateTotal(struct CartItem cart[],int cartCount)
 {
-    int total = 0;
+    float total = 0;
 
     for (int i = 0; i < cartCount; i++)
     {
@@ -202,7 +219,10 @@ void shoppingSystem()
         if (scanf("%d", &choice) != 1)
         {
             printf("Invalid input!\n");
-            return;
+
+            while (getchar() != '\n');
+
+            continue;
         }
 
         switch (choice)
@@ -217,7 +237,7 @@ void shoppingSystem()
 
             case 3:
             {
-                int total = calculateTotal(cart, cartCount);
+                float total = calculateTotal(cart, cartCount);
 
                 displayCart(cart, cartCount, total);
                 break;
@@ -225,7 +245,7 @@ void shoppingSystem()
 
             case 4:
             {
-                int total = calculateTotal(cart, cartCount);
+                float total = calculateTotal(cart, cartCount);
 
                 if (cartCount == 0)
                 {
